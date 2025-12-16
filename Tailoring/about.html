@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snakes and Ladders</title>
+  <style>
+    body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(10, 50px);
+    grid-template-rows: repeat(10, 50px);
+    width: 500px;
+    height: 500px;
+    margin: auto;
+    border: 2px solid black;
+}
+
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid black;
+    font-size: 18px;
+    position: relative;
+}
+
+.player {
+    width: 20px;
+    height: 20px;
+    background-color: red;
+    border-radius: 50%;
+    position: absolute;
+}
+  </style>
+    <script>
+        const board = document.getElementById("board");
+const diceResult = document.getElementById("diceResult");
+const playerPositionDisplay = document.getElementById("playerPosition");
+
+let playerPosition = 1;
+const snakes = { 16: 6, 47: 26, 49: 11, 56: 53, 62: 19, 64: 60, 87: 24, 93: 73, 95: 75, 98: 78 };
+const ladders = { 2: 38, 7: 14, 8: 31, 15: 26, 21: 42, 28: 84, 36: 44, 51: 67, 71: 91, 78: 98 };
+
+function createBoard() {
+    for (let i = 100; i > 0; i--) {
+        let cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.innerText = i;
+        cell.id = "cell-" + i;
+        board.appendChild(cell);
+    }
+    updatePlayer();
+}
+
+function rollDice() {
+    let diceRoll = Math.floor(Math.random() * 6) + 1;
+    diceResult.innerText = diceRoll;
+    
+    let newPosition = playerPosition + diceRoll;
+    
+    if (newPosition > 100) return;
+    
+    playerPosition = newPosition;
+    
+    if (snakes[playerPosition]) {
+        playerPosition = snakes[playerPosition];
+    } else if (ladders[playerPosition]) {
+        playerPosition = ladders[playerPosition];
+    }
+
+    updatePlayer();
+    
+    if (playerPosition === 100) {
+        alert("Congratulations! You won!");
+    }
+}
+
+function updatePlayer() {
+    document.querySelectorAll(".player").forEach(p => p.remove());
+    let playerPiece = document.createElement("div");
+    playerPiece.classList.add("player");
+    document.getElementById("cell-" + playerPosition).appendChild(playerPiece);
+    playerPositionDisplay.innerText = playerPosition;
+}
+
+createBoard();
+    </script>
+</head>
+<body>
+    <h1>Snakes and Ladders</h1>
+    <div class="board" id="board"></div>
+    <button onclick="rollDice()">Roll Dice</button>
+    <p>Dice Roll: <span id="diceResult">0</span></p>
+    <p>Player Position: <span id="playerPosition">1</span></p>
+    <script src="script.js"></script>
+</body>
+</html>
